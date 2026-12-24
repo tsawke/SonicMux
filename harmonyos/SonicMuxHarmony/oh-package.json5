@@ -1,0 +1,13 @@
+{
+  "modelVersion": "6.0.1",
+  "name": "sonicmux_harmony",
+  "version": "1.0.0",
+  "description": "HarmonyOS competition prototype for SonicMux.",
+  "main": "",
+  "author": "SonicMux Lab",
+  "license": "Apache-2.0",
+  "dependencies": {},
+  "devDependencies": {
+    "@ohos/hypium": "1.0.28"
+  }
+}

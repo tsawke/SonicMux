@@ -1,0 +1,12 @@
+{
+  "modelVersion": "5.0.0",
+  "name": "entry",
+  "version": "1.0.0",
+  "description": "Entry module for SonicMux Harmony.",
+  "main": "",
+  "author": "SonicMux Lab",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "libsonicmux_audio.so": "file:./src/main/cpp/types/libsonicmux_audio"
+  }
+}

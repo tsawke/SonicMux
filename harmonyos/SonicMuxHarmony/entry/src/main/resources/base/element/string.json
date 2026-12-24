@@ -1,0 +1,20 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "SonicMux Harmony entry module"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "SonicMux Harmony control surface"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "SonicMux"
+    },
+    {
+      "name": "bluetooth_permission_reason",
+      "value": "Discover and control the nearby SonicMux audio Hub."
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "libsonicmux_audio.so",
+  "types": "./Index.d.ts",
+  "version": "1.0.0",
+  "description": "SonicMux HarmonyOS playback-capture and private return-renderer NAPI bridge"
+}

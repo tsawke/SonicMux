@@ -1,0 +1,5 @@
+{
+  "libsonicmux_audio.so": {
+    "source": "src/mock/Libsonicmux_audio.mock.ets"
+  }
+}

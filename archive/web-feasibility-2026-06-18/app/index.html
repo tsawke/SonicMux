@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SonicMux Control</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="main.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">SM</div>
+          <div>
+            <h1>SonicMux Control</h1>
+            <p>Bluetooth Audio Matrix Hub</p>
+          </div>
+        </div>
+
+        <div class="mode-toggle" role="group" aria-label="Run mode">
+          <button class="mode-button is-active" type="button" data-mode="simulation">Simulation</button>
+          <button class="mode-button" type="button" data-mode="hardware">Hardware</button>
+        </div>
+
+        <div class="top-actions">
+          <button id="startAudioBtn" class="action-button primary" type="button" title="Start audio engine">
+            <span aria-hidden="true">A</span>
+            <span>Audio</span>
+          </button>
+          <button id="selectOutputBtn" class="action-button" type="button" title="Select system audio output">
+            <span aria-hidden="true">O</span>
+            <span>Sink</span>
+          </button>
+          <button id="connectSerialBtn" class="action-button" type="button" title="Connect USB serial hardware">
+            <span aria-hidden="true">S</span>
+            <span>Serial</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="panel inputs-panel" aria-labelledby="inputsTitle">
+          <div class="panel-title">
+            <div>
+              <p class="eyebrow">Sources</p>
+              <h2 id="inputsTitle">Inputs</h2>
+            </div>
+            <span id="audioStatus" class="status-pill">Idle</span>
+          </div>
+          <div id="inputList" class="port-list"></div>
+        </section>
+
+        <section class="panel matrix-panel" aria-labelledby="matrixTitle">
+          <div class="panel-title matrix-heading">
+            <div>
+              <p class="eyebrow">Patch Bay</p>
+              <h2 id="matrixTitle">4 x 4 Matrix</h2>
+            </div>
+            <label class="compact-field" for="auditionSelect">
+              <span>Listen</span>
+              <select id="auditionSelect"></select>
+            </label>
+          </div>
+
+          <div class="signal-map" aria-label="Active signal routes">
+            <div id="flowInputs" class="flow-column"></div>
+            <svg id="wireSvg" class="wire-svg" aria-hidden="true"></svg>
+            <div id="flowOutputs" class="flow-column align-right"></div>
+          </div>
+
+          <div id="matrixGrid" class="matrix-grid" role="grid" aria-label="Routing matrix"></div>
+
+          <div id="routeInspector" class="route-inspector">
+            <div>
+              <p class="eyebrow">Selected Route</p>
+              <strong id="selectedRouteName">BT Phone A -> Monitor</strong>
+            </div>
+            <label class="slider-field">
+              <span>Route Gain</span>
+              <input id="selectedRouteGain" type="range" min="0" max="1.4" step="0.01">
+              <output id="selectedRouteGainValue">0 dB</output>
+            </label>
+          </div>
+        </section>
+
+        <section class="panel outputs-panel" aria-labelledby="outputsTitle">
+          <div class="panel-title">
+            <div>
+              <p class="eyebrow">Buses</p>
+              <h2 id="outputsTitle">Outputs</h2>
+            </div>
+            <span id="hardwareStatus" class="status-pill">Serial off</span>
+          </div>
+          <div id="outputList" class="port-list"></div>
+        </section>
+      </main>
+
+      <section class="lower-grid" aria-label="Scenes and hardware status">
+        <section class="panel scene-panel" aria-labelledby="sceneTitle">
+          <div class="panel-title">
+            <div>
+              <p class="eyebrow">Presets</p>
+              <h2 id="sceneTitle">Scenes</h2>
+            </div>
+            <button id="saveSceneBtn" class="small-button" type="button">Save Current</button>
+          </div>
+          <div id="sceneList" class="scene-list"></div>
+        </section>
+
+        <section class="panel telemetry-panel" aria-labelledby="telemetryTitle">
+          <div class="panel-title">
+            <div>
+              <p class="eyebrow">Telemetry</p>
+              <h2 id="telemetryTitle">Port Health</h2>
+            </div>
+            <button id="sendHelloBtn" class="small-button" type="button">Hello</button>
+          </div>
+          <div id="healthGrid" class="health-grid"></div>
+        </section>
+
+        <section class="panel log-panel" aria-labelledby="logTitle">
+          <div class="panel-title">
+            <div>
+              <p class="eyebrow">JSONL</p>
+              <h2 id="logTitle">Hardware Log</h2>
+            </div>
+            <button id="clearLogBtn" class="small-button" type="button">Clear</button>
+          </div>
+          <pre id="serialLog" class="serial-log" aria-live="polite"></pre>
+        </section>
+      </section>
+    </div>
+  </body>
+</html>

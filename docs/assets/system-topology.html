@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SonicMux System Topology</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { width: 1600px; height: 900px; margin: 0; overflow: hidden; }
+    body {
+      color: #17191d;
+      background: #f1f3f2;
+      font-family: "Microsoft YaHei UI", "HarmonyOS Sans SC", Arial, sans-serif;
+      letter-spacing: 0;
+    }
+    .page { width: 100%; height: 100%; padding: 50px 64px 42px; }
+    header { height: 82px; display: flex; align-items: flex-start; justify-content: space-between; }
+    h1 { margin: 0; font-size: 48px; line-height: 1; font-weight: 800; }
+    h1 span { color: #0a8f75; }
+    .subtitle { margin-top: 12px; color: #5c6168; font-size: 18px; }
+    .badge {
+      padding: 11px 14px;
+      border: 1px solid #b9bec2;
+      border-radius: 6px;
+      color: #353a40;
+      background: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    main {
+      height: 682px;
+      display: grid;
+      grid-template-columns: 260px 1fr 260px;
+      gap: 34px;
+      align-items: stretch;
+    }
+    .rail { padding-top: 34px; }
+    .rail-title {
+      margin-bottom: 15px;
+      color: #6b7178;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .endpoint {
+      height: 116px;
+      margin-bottom: 16px;
+      padding: 17px 18px;
+      border: 1px solid #cbd0d2;
+      border-left: 6px solid #13a889;
+      border-radius: 6px;
+      background: #ffffff;
+      position: relative;
+    }
+    .outputs .endpoint { border-left: 1px solid #cbd0d2; border-right: 6px solid #e0a31a; }
+    .endpoint::after {
+      content: "";
+      position: absolute;
+      top: 56px;
+      right: -35px;
+      width: 34px;
+      height: 2px;
+      background: #13a889;
+    }
+    .outputs .endpoint::after { right: auto; left: -35px; background: #e0a31a; }
+    .endpoint strong { display: block; font-size: 20px; margin-bottom: 8px; }
+    .endpoint small { color: #72777e; font-size: 13px; line-height: 1.45; }
+    .system {
+      position: relative;
+      border: 1px solid #c7ccce;
+      border-radius: 8px;
+      background: #e7eae9;
+      overflow: hidden;
+    }
+    .phone {
+      position: absolute;
+      left: 56px;
+      top: 54px;
+      width: 305px;
+      height: 570px;
+      padding: 22px;
+      border: 7px solid #24272b;
+      border-radius: 30px;
+      color: #f8f7f3;
+      background: #101214;
+      box-shadow: 0 15px 35px rgba(27, 31, 35, 0.18);
+    }
+    .phone::before {
+      content: "";
+      display: block;
+      width: 76px;
+      height: 5px;
+      margin: -8px auto 21px;
+      border-radius: 3px;
+      background: #4e5359;
+    }
+    .kicker { color: #46d7b9; font-size: 12px; font-weight: 800; }
+    .phone h2 { margin: 7px 0 8px; font-size: 29px; }
+    .phone p { margin: 0 0 20px; color: #aeb4b9; font-size: 13px; line-height: 1.55; }
+    .screen-row {
+      margin-bottom: 11px;
+      padding: 13px 14px;
+      border: 1px solid #363a3f;
+      border-radius: 5px;
+      background: #1b1e21;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .screen-row b { float: right; color: #4addbd; }
+    .screen-row.active { border-color: #db9f1e; }
+    .screen-row.active b { color: #f0bd49; }
+    .phone-footer {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 23px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      color: #8f969c;
+      font-size: 10px;
+      text-align: center;
+    }
+    .phone-footer span:first-child { color: #4addbd; }
+    .phone-links {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 57px;
+      padding-top: 11px;
+      border-top: 1px solid #34383d;
+      color: #aeb4b9;
+      font-size: 10px;
+      line-height: 1.7;
+    }
+    .phone-links b { color: #f0bd49; }
+    .phone-links strong { color: #46d7b9; }
+    .hub {
+      position: absolute;
+      right: 50px;
+      top: 38px;
+      width: 455px;
+      height: 606px;
+      padding: 26px;
+      border: 2px solid #22262b;
+      border-radius: 8px;
+      background: #ffffff;
+      box-shadow: 0 15px 35px rgba(27, 31, 35, 0.12);
+    }
+    .hub-head { display: flex; align-items: flex-start; justify-content: space-between; }
+    .hub h2 { margin: 0; font-size: 28px; }
+    .hub .model { margin-top: 5px; color: #767c82; font-size: 12px; }
+    .status { color: #087d66; font-size: 12px; font-weight: 800; }
+    .dsp {
+      margin-top: 25px;
+      padding: 20px;
+      border-radius: 6px;
+      color: #f7f7f4;
+      background: #22262b;
+    }
+    .dsp-label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; }
+    .matrix {
+      width: 252px;
+      margin: 18px auto 12px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .matrix i {
+      height: 38px;
+      border: 1px solid #50555a;
+      border-radius: 4px;
+      background: #34383d;
+    }
+    .matrix i.on { border-color: #30d0af; background: #13a889; }
+    .matrix i.alt { border-color: #efb334; background: #d99c19; }
+    .dsp-foot { color: #aab0b5; font-size: 11px; text-align: center; }
+    .hardware {
+      margin-top: 17px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+    .block {
+      padding: 13px;
+      border: 1px solid #d2d6d8;
+      border-radius: 5px;
+      background: #f7f8f7;
+    }
+    .block strong { display: block; margin-bottom: 4px; font-size: 13px; }
+    .block small { color: #747a80; font-size: 10px; }
+    .link {
+      position: absolute;
+      left: 362px;
+      width: 17px;
+      height: 2px;
+    }
+    .link::after {
+      content: "";
+      position: absolute;
+      right: -1px;
+      top: -5px;
+      border-top: 6px solid transparent;
+      border-bottom: 6px solid transparent;
+      border-left: 9px solid currentColor;
+    }
+    .link span { display: none; }
+    .control { top: 230px; color: #b77d00; border-top: 2px dashed #b77d00; }
+    .audio { top: 437px; color: #078f75; background: #078f75; }
+    .legend {
+      height: 70px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      color: #555b61;
+      font-size: 13px;
+    }
+    .legend-items { display: flex; gap: 22px; }
+    .legend b { color: #202429; }
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      margin-right: 7px;
+      border-radius: 2px;
+      background: #13a889;
+    }
+    .dot.control-dot { background: #d99c19; }
+    .boundary { max-width: 700px; text-align: right; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div>
+        <h1>Sonic<span>Mux</span></h1>
+        <div class="subtitle">HarmonyOS 动态音频矩阵与外置 Hub 系统拓扑</div>
+      </div>
+      <div class="badge">CONTROL PLANE + AUDIO DATA PLANE</div>
+    </header>
+
+    <main>
+      <section class="rail inputs">
+        <div class="rail-title">Dynamic inputs / 动态输入</div>
+        <div class="endpoint"><strong>Phone local</strong><small>经用户授权的系统可捕获播放音频<br>Wi-Fi PCM gateway</small></div>
+        <div class="endpoint"><strong>PC USB</strong><small>USB-C UAC2<br>48 kHz PCM</small></div>
+        <div class="endpoint"><strong>Remote phone</strong><small>与 Hub 配对<br>A2DP Sink</small></div>
+        <div class="endpoint"><strong>Line / Future</strong><small>模拟输入或扩展网络流</small></div>
+      </section>
+
+      <section class="system">
+        <article class="phone">
+          <div class="kicker">HARMONYOS CONTROL PLANE</div>
+          <h2>Output-first mixer</h2>
+          <p>设备管理、路由、场景、诊断与本机音频网关</p>
+          <div class="screen-row active">Headset A <b>2 sources</b></div>
+          <div class="screen-row">Headset B <b>2 sources</b></div>
+          <div class="screen-row">Phone output <b>PC only</b></div>
+          <div class="screen-row">Line / Broadcast <b>ready</b></div>
+          <div class="phone-links"><b>CONTROL</b> BLE GATT / TCP JSONL<br><strong>AUDIO</strong> Wi-Fi SMX1 PCM gateway</div>
+          <div class="phone-footer">
+            <span>MIXER</span><span>DEVICES</span><span>SCENES</span><span>DIAG</span>
+          </div>
+        </article>
+
+        <div class="link control"><span>BLE GATT / TCP JSONL</span></div>
+        <div class="link audio"><span>Wi-Fi SMX1 PCM</span></div>
+
+        <article class="hub">
+          <div class="hub-head">
+            <div>
+              <h2>SonicMux Hub</h2>
+              <div class="model">V1 reference architecture · 4 inputs x 4 outputs</div>
+            </div>
+            <div class="status">ONLINE</div>
+          </div>
+          <div class="dsp">
+            <div class="dsp-label"><span>ASRC + DSP MATRIX</span><span>4 x 4</span></div>
+            <div class="matrix">
+              <i class="on"></i><i></i><i></i><i></i>
+              <i class="on"></i><i class="on"></i><i class="alt"></i><i></i>
+              <i></i><i class="on"></i><i></i><i></i>
+              <i></i><i></i><i></i><i></i>
+            </div>
+            <div class="dsp-foot">per-route gain · mute · delay · limiter · mix-minus</div>
+          </div>
+          <div class="hardware">
+            <div class="block"><strong>2x A2DP Sink</strong><small>独立输入解码资源</small></div>
+            <div class="block"><strong>2x A2DP Source</strong><small>独立耳机编码资源</small></div>
+            <div class="block"><strong>USB UAC2</strong><small>PC 双向音频</small></div>
+            <div class="block"><strong>Wi-Fi gateway</strong><small>手机输入与返回总线</small></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="rail outputs">
+        <div class="rail-title">Independent outputs / 独立输出</div>
+        <div class="endpoint"><strong>Headset A</strong><small>Phone local + PC<br>独立 A2DP Source</small></div>
+        <div class="endpoint"><strong>Headset B</strong><small>PC + Remote phone<br>独立 A2DP Source</small></div>
+        <div class="endpoint"><strong>Phone output</strong><small>PC only<br>系统当前媒体路由</small></div>
+        <div class="endpoint"><strong>Line / Auracast</strong><small>未来输出或广播扩展</small></div>
+      </section>
+    </main>
+
+    <footer class="legend">
+      <div class="legend-items">
+        <span><i class="dot"></i><b>PCM / 状态数据</b></span>
+        <span><i class="dot control-dot"></i><b>控制与配置</b></span>
+      </div>
+      <div class="boundary">普通 HarmonyOS App 不直接拥有多路经典蓝牙 PCM；附件与 Hub 配对，手机负责统一控制、授权与系统本地输出。</div>
+    </footer>
+  </div>
+</body>
+</html>
